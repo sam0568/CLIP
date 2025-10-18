@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caminando los caminos de la iglesia primitiva</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <!-- Pantalla de inicio -->
+  <div id="inicio">
+    <h1>Caminando los caminos de la iglesia primitiva</h1>
+    <p>"Y perseveraban en la doctrina de los apóstoles, en la comunión unos con otros, en el
+    partimiento del pan, y en las oraciones." Hechos 2:42.</p>
+    <button id="btnComenzar">Leer información</button>
+  </div>
+
+  <!-- Sección informativa -->
+  <section class="slide">
+    <div>
+      <h1>Comunión (Koinonía)</h1>
+      <p>
+        Implica una profunda unidad y compañerismo entre los creyentes, compartiendo no solo tiempo espiritual sino también aspectos prácticos de la vida. 
+        La verdadera comunión cristiana tiene dos aspectos. Primero, significa compartir la salvación; y en segundo lugar, compartimos un servicio en común.  
+        En esta comunión, pasaban tiempo juntos, reunidos en las casas, en el templo o donde se encontraran: eran iglesia, eran familia. 
+      </p>
+      <img src="image.png" alt="Comunión cristiana">
+
+      <!-- Botones al final del texto -->
+      <div class="acciones">
+        <button id="btnVideo">Ver video</button>
+        <button id="btnConsigna">Ver consigna</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Video -->
+  <div id="modalVideo" class="modal">
+    <div class="modal-contenido">
+      <button class="cerrar" id="cerrarVideo">&times;</button>
+      <video id="videoPlayer" controls>
+        <source src="video.mp4" type="video/mp4">
+        Tu navegador no soporta el formato de video.
+      </video>
+    </div>
+  </div>
+
+  <!-- Modal Consigna -->
+  <div id="modalConsigna" class="modal">
+    <div class="modal-contenido">
+      <button class="cerrar" id="cerrarConsigna">&times;</button>
+      <h2>Consigna</h2>
+      <p>
+       Después de leer el material asignado y observar las imágenes y videos propuestos, cada grupo deberá idear y preparar una representación teatral que muestre una escena de la época bíblica correspondiente, según la característica de la iglesia primitiva que les tocó investigar.
+
+            👉 Indicaciones:
+
+            Podrán utilizar vestimenta y accesorios disponibles para ambientar la escena.
+
+            La obra debe ser breve (aproximadamente 5 minutos).
+
+            El guion y la actuación deben transmitir con claridad la característica de la iglesia primitiva que representen (por ejemplo: la oración, la comunión, el servicio, el compartir, etc.).
+
+            Al finalizar, cada grupo deberá elaborar una conjetura o conclusión que relacione esa vivencia bíblica con la vida actual de la iglesia, expresando qué enseñanza o desafío deja para hoy.
+
+            💡 Se valorará la creatividad, la claridad del mensaje y el trabajo en equipo.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // scroll animación
+    const slides = document.querySelectorAll('.slide');
+    window.addEventListener('scroll', () => {
+      slides.forEach(slide => {
+        const rect = slide.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          slide.classList.add('visible');
+        }
+      });
+    });
+
+    // transición al leer info
+    const inicio = document.getElementById('inicio');
+    const btnComenzar = document.getElementById('btnComenzar');
+    btnComenzar.addEventListener('click', () => {
+      inicio.classList.add('oculto');
+      window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+    });
+
+    // modales
+    const modalVideo = document.getElementById('modalVideo');
+    const modalConsigna = document.getElementById('modalConsigna');
+    const btnVideo = document.getElementById('btnVideo');
+    const btnConsigna = document.getElementById('btnConsigna');
+    const cerrarVideo = document.getElementById('cerrarVideo');
+    const cerrarConsigna = document.getElementById('cerrarConsigna');
+    const videoPlayer = document.getElementById('videoPlayer');
+
+    btnVideo.onclick = () => {
+      modalVideo.style.display = 'flex';
+      videoPlayer.play();
+    };
+    btnConsigna.onclick = () => modalConsigna.style.display = 'flex';
+    cerrarVideo.onclick = () => {
+      modalVideo.style.display = 'none';
+      videoPlayer.pause();
+    };
+    cerrarConsigna.onclick = () => modalConsigna.style.display = 'none';
+
+    // cerrar modal al hacer clic fuera
+    window.onclick = (e) => {
+      if (e.target === modalVideo) {
+        modalVideo.style.display = 'none';
+        videoPlayer.pause();
+      }
+      if (e.target === modalConsigna) modalConsigna.style.display = 'none';
+    };
+  </script>
+</body>
+</html>

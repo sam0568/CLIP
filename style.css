@@ -1,0 +1,278 @@
+@import url('[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap)');
+
+
+
+
+/* Fuente moderna: Oswald */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Oswald', sans-serif;
+  background: url('https://www.transparenttextures.com/patterns/aged-paper.png') repeat;
+  background-color: #f8edd9;
+  color: #3c2f2f;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Estilo general */
+.oswald-font {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* ---- Pantalla de inicio ---- */
+#inicio {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+transition: opacity 1s ease;
+padding: 2rem;
+background: radial-gradient(circle, #fdf2dc 20%, #e7c97b 100%);
+border-radius: 0 0 60px 60px;
+box-shadow: inset 0 -10px 30px rgba(0, 0, 0, 0.1);
+}
+
+#inicio h1 {
+font-size: 3rem;
+margin-bottom: 1rem;
+text-shadow: 2px 2px 5px #00000025;
+}
+
+#inicio p {
+font-size: 1.3rem;
+max-width: 750px;
+margin-bottom: 2rem;
+line-height: 1.7;
+color: #3f2f1d;
+}
+
+#inicio button {
+background-color: #7a5326;
+color: #fff9e8;
+border: none;
+padding: 1rem 2rem;
+font-size: 1.2rem;
+cursor: pointer;
+border-radius: 18px;
+transition: all 0.3s ease;
+margin: 0.5rem;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+#inicio button:hover {
+background-color: #946835;
+transform: scale(1.05);
+}
+
+/* ---- Secciones ---- */
+section {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 4rem 2rem;
+opacity: 0;
+transform: translateY(50px);
+transition: all 1s ease;
+}
+
+section.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+h1 {
+font-size: 2.5rem;
+text-shadow: 1px 1px 3px #00000020;
+margin-bottom: 1.5rem;
+letter-spacing: 1px;
+}
+
+p {
+font-size: 1.25rem;
+max-width: 720px;
+line-height: 1.7;
+text-align: justify;
+color: #3b2d1d;
+}
+
+img {
+width: 90%;
+max-width: 600px;
+border-radius: 20px;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+margin-top: 2rem;
+transition: transform 0.3s ease;
+}
+
+img:hover {
+transform: scale(1.02);
+}
+
+/* ---- Botones de acción ---- */
+.acciones {
+margin-top: 2.5rem;
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 1.2rem;
+}
+
+.acciones button {
+background-color: #7a5326;
+color: #fff9e8;
+border: none;
+padding: 1rem 2.2rem;
+font-size: 1.1rem;
+cursor: pointer;
+border-radius: 18px;
+transition: all 0.3s ease;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.acciones button:hover {
+background-color: #946835;
+transform: scale(1.05);
+}
+
+/* ---- Modal ---- */
+
+/* ---- Modal ---- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  overflow-y: auto;
+  box-sizing: border-box; /* asegura que padding no sobresalga */
+}
+
+.modal-contenido {
+  background: #fdf2dc;
+  color: #3b2f2f;
+  border-radius: 25px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto; /* centra horizontalmente */
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: aparecer 0.3s ease;
+  box-sizing: border-box; /* incluye padding en ancho total */
+}
+
+.modal video {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  border-radius: 15px;
+  margin-top: 1rem;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .modal-contenido {
+    padding: 1rem; /* reduce padding en móviles */
+    border-radius: 18px;
+  }
+}
+
+
+/* --- Botón de cierre siempre visible --- */
+.cerrar {
+position: fixed;
+top: 15px;
+right: 20px;
+font-size: 2rem;
+cursor: pointer;
+background: rgba(255, 255, 255, 0.8);
+border: none;
+border-radius: 50%;
+color: #3b2f2f;
+width: 38px;
+height: 38px;
+line-height: 38px;
+text-align: center;
+transition: transform 0.2s, background 0.2s;
+z-index: 1100;
+}
+
+.cerrar:hover {
+transform: scale(1.1);
+background: rgba(255, 255, 255, 1);
+}
+
+
+/* ---- Responsive ---- */
+@media (max-width: 992px) {
+#inicio h1 { font-size: 2.5rem; }
+#inicio p { font-size: 1.1rem; line-height: 1.6; }
+p { font-size: 1.1rem; }
+}
+
+@media (max-width: 768px) {
+#inicio {
+padding: 1.5rem;
+border-radius: 0 0 40px 40px;
+}
+#inicio h1 { font-size: 2.1rem; }
+#inicio p { font-size: 1rem; }
+#inicio button {
+padding: 0.9rem 1.6rem;
+font-size: 1rem;
+}
+
+h1 { font-size: 1.9rem; }
+p { font-size: 1rem; text-align: center; }
+
+img {
+width: 95%;
+border-radius: 16px;
+}
+
+.acciones {
+flex-direction: column;
+width: 100%;
+align-items: center;
+gap: 1rem;
+}
+
+.acciones button {
+width: 85%;
+font-size: 1rem;
+padding: 0.9rem 1rem;
+}
+
+.modal-contenido {
+padding: 1.5rem;
+border-radius: 20px;
+}
+}
+
+@media (max-width: 480px) {
+#inicio h1 { font-size: 1.8rem; }
+#inicio p { font-size: 0.95rem; }
+h1 { font-size: 1.6rem; }
+p { font-size: 0.95rem; line-height: 1.5; }
+img { border-radius: 12px; }
+.modal-contenido { padding: 1.2rem; }
+}
